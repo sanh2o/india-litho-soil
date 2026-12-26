@@ -1,7 +1,9 @@
 {
-  "generated_utc": "2026-12-26T15:33:35Z",
+  "generated_utc": "2026-12-26T19:59:43Z",
+  "scope": "Inside India (Survey of India boundary, DataMeet Census 2011 districts). The 4 km grid also covers sea and neighbouring countries; they are not counted here.",
   "valid_cells": 261000,
-  "total_area_km2": 4712898.0,
+  "india_cells": 181515,
+  "total_area_km2": 3278267.0,
   "texture_sum_pct_in_95_105": 100.0,
   "provinces": [
     {
@@ -11,50 +13,50 @@
       "color": "#a83c2a",
       "region": "Western Ghats",
       "summary": "High-monsoon ferricrete/jambha plateaus over basalt or charnockite; strongly acidic (pH 4.8\u20135.8), P-fixing 1:1 kaolinite-oxide soils with narrow valley paddy clays.",
-      "cells": 9329,
-      "area_km2": 178906.0,
-      "area_pct": 3.8,
+      "cells": 1788,
+      "area_km2": 33866.0,
+      "area_pct": 1.03,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
-      "dominant_aquifer": "Precambrian Crystalline Hard Rock",
+      "dominant_aquifer": "Deccan Basalt Multi-Flow Trap",
       "top_lithology": [
-        {
-          "code": 1,
-          "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 60.5
-        },
         {
           "code": 4,
           "name": "Basic Volcanics (Deccan Basalt)",
-          "pct": 21.1
+          "pct": 57.5
         },
         {
-          "code": 14,
-          "name": "Unconsolidated Sediment (Alluvium/Sand)",
-          "pct": 11.5
+          "code": 10,
+          "name": "Metamorphics (Gneiss/Schist/Charnockite)",
+          "pct": 26.6
+        },
+        {
+          "code": 1,
+          "name": "Acid Plutonics (Granite/Granodiorite)",
+          "pct": 7.8
         }
       ],
       "stats": {
-        "elev_m": 0.0,
-        "slope_deg": 0.0,
+        "elev_m": 64.0,
+        "slope_deg": 0.4,
         "rain_mm": 3370.7,
-        "pet_mm": 1582.95,
+        "pet_mm": 1634.36,
         "aridity": 2.06,
-        "clay_pct": 32.89,
+        "clay_pct": 34.92,
         "clay_iqr": [
-          31.5,
-          35.3
+          32.4,
+          37.0
         ],
-        "sand_pct": 39.06,
-        "ph": 5.83,
+        "sand_pct": 35.74,
+        "ph": 6.18,
         "ph_iqr": [
-          5.7,
-          6.3
+          5.8,
+          6.4
         ],
-        "soc_g_kg": 41.8,
-        "cec_cmol_kg": 20.75,
-        "cec_per_clay": 30.0,
-        "pawc_mm_m": 158.55
+        "soc_g_kg": 31.13,
+        "cec_cmol_kg": 23.89,
+        "cec_per_clay": 46.1,
+        "pawc_mm_m": 172.11
       }
     },
     {
@@ -64,9 +66,9 @@
       "color": "#7b2f2c",
       "region": "Western Ghats",
       "summary": "Steep orographic rain-belt (>2,500 mm) driving rapid silica/base leaching, high forest topsoil SOC, shallow regolith, and acute landslide/runoff energy.",
-      "cells": 3046,
-      "area_km2": 58438.0,
-      "area_pct": 1.24,
+      "cells": 3039,
+      "area_km2": 58306.0,
+      "area_pct": 1.78,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
       "dominant_aquifer": "Precambrian Crystalline Hard Rock",
@@ -74,40 +76,40 @@
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 55.4
+          "pct": 55.5
         },
         {
           "code": 1,
           "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 20.3
+          "pct": 20.2
         },
         {
           "code": 4,
           "name": "Basic Volcanics (Deccan Basalt)",
-          "pct": 20.1
+          "pct": 20.0
         }
       ],
       "stats": {
         "elev_m": 573.0,
-        "slope_deg": 1.53,
+        "slope_deg": 1.54,
         "rain_mm": 2252.49,
         "pet_mm": 1625.32,
         "aridity": 1.35,
-        "clay_pct": 31.36,
+        "clay_pct": 31.35,
         "clay_iqr": [
           28.6,
           34.1
         ],
-        "sand_pct": 41.01,
+        "sand_pct": 41.03,
         "ph": 5.71,
         "ph_iqr": [
           5.5,
           6.1
         ],
         "soc_g_kg": 35.49,
-        "cec_cmol_kg": 24.73,
-        "cec_per_clay": 47.89,
-        "pawc_mm_m": 158.9
+        "cec_cmol_kg": 24.72,
+        "cec_per_clay": 47.87,
+        "pawc_mm_m": 158.87
       }
     },
     {
@@ -119,7 +121,7 @@
       "summary": "Alkaline 2:1 smectite swelling clays weathered from Deccan basalt in <1,000 mm rain shadow; high PAWC and CEC, deep shrinkage cracks (bypass flow) and monsoon waterlogging.",
       "cells": 27048,
       "area_km2": 500786.0,
-      "area_pct": 10.63,
+      "area_pct": 15.28,
       "dominant_clay_min": "2:1 Swelling Smectite (Black Cotton)",
       "dominant_clay_min_code": 1,
       "dominant_aquifer": "Deccan Basalt Multi-Flow Trap",
@@ -172,7 +174,7 @@
       "summary": "Sub-humid eastern/northern Deccan basalt and trap-edge soils transitioning from deep cotton-soy clays to shallower stony uplands along Satpura/Vindhyan scarps.",
       "cells": 3136,
       "area_km2": 56447.0,
-      "area_pct": 1.2,
+      "area_pct": 1.72,
       "dominant_clay_min": "Mixed / Transitional Loam-Clay",
       "dominant_clay_min_code": 4,
       "dominant_aquifer": "Gondwana / Purana Sedimentary & Karst",
@@ -223,9 +225,9 @@
       "color": "#b85c3a",
       "region": "Quadruple Junction",
       "summary": "Precambrian granite-gneiss-ironstone basement hosting forested red-yellow Alfisols/Ultisols over gravelly murrum, fractured low-storage hard-rock aquifers.",
-      "cells": 9361,
-      "area_km2": 172673.0,
-      "area_pct": 3.66,
+      "cells": 9021,
+      "area_km2": 166311.0,
+      "area_pct": 5.07,
       "dominant_clay_min": "Mixed / Transitional Loam-Clay",
       "dominant_clay_min_code": 4,
       "dominant_aquifer": "Precambrian Crystalline Hard Rock",
@@ -233,12 +235,12 @@
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 75.6
+          "pct": 76.3
         },
         {
           "code": 1,
           "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 24.0
+          "pct": 23.3
         },
         {
           "code": 3,
@@ -247,26 +249,26 @@
         }
       ],
       "stats": {
-        "elev_m": 316.0,
-        "slope_deg": 0.3,
+        "elev_m": 325.0,
+        "slope_deg": 0.31,
         "rain_mm": 1331.15,
-        "pet_mm": 1749.89,
+        "pet_mm": 1754.44,
         "aridity": 0.77,
-        "clay_pct": 35.7,
+        "clay_pct": 35.87,
         "clay_iqr": [
-          32.0,
-          38.4
+          32.6,
+          38.5
         ],
-        "sand_pct": 29.91,
-        "ph": 6.46,
+        "sand_pct": 29.46,
+        "ph": 6.45,
         "ph_iqr": [
           6.3,
           6.7
         ],
-        "soc_g_kg": 21.89,
-        "cec_cmol_kg": 28.26,
-        "cec_per_clay": 63.37,
-        "pawc_mm_m": 173.95
+        "soc_g_kg": 21.53,
+        "cec_cmol_kg": 28.5,
+        "cec_per_clay": 64.06,
+        "pawc_mm_m": 174.7
       }
     },
     {
@@ -278,7 +280,7 @@
       "summary": "NW\u2013SE faulted Permian\u2013Triassic sandstone/shale grabens (Pranhita\u2013Godavari, Mahanadi, Damodar) with deeper porous sedimentary aquifers and sandier acidic forest loams.",
       "cells": 3343,
       "area_km2": 61838.0,
-      "area_pct": 1.31,
+      "area_pct": 1.89,
       "dominant_clay_min": "2:1 Swelling Smectite (Black Cotton)",
       "dominant_clay_min_code": 1,
       "dominant_aquifer": "Gondwana / Purana Sedimentary & Karst",
@@ -326,7 +328,7 @@
       "summary": "Flat Proterozoic limestone-shale-quartzite basins forming the classic Bhata\u2013Matasi\u2013Dorsa\u2013Kanhar toposequence \u2014 India's central Rice Bowl.",
       "cells": 4244,
       "area_km2": 78940.0,
-      "area_pct": 1.67,
+      "area_pct": 2.41,
       "dominant_clay_min": "2:1 Swelling Smectite (Black Cotton)",
       "dominant_clay_min_code": 1,
       "dominant_aquifer": "Gondwana / Purana Sedimentary & Karst",
@@ -372,9 +374,9 @@
       "color": "#c46b53",
       "region": "Deccan & Basalt",
       "summary": "Semi-arid crystalline shield (Telangana, Karnataka, Rayalaseema) with sandy-loam red soils, low PAWC, tank cascades, and brittle fractured-rock groundwater.",
-      "cells": 69492,
-      "area_km2": 1290269.0,
-      "area_pct": 27.38,
+      "cells": 45393,
+      "area_km2": 840287.0,
+      "area_pct": 25.63,
       "dominant_clay_min": "Mixed / Transitional Loam-Clay",
       "dominant_clay_min_code": 4,
       "dominant_aquifer": "Precambrian Crystalline Hard Rock",
@@ -382,40 +384,40 @@
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 31.1
+          "pct": 44.4
         },
         {
           "code": 1,
           "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 25.9
+          "pct": 16.1
         },
         {
           "code": 13,
           "name": "Siliciclastic Sedimentary (Sandstone/Shale)",
-          "pct": 12.3
+          "pct": 12.0
         }
       ],
       "stats": {
-        "elev_m": 169.0,
-        "slope_deg": 0.2,
-        "rain_mm": 1034.67,
-        "pet_mm": 1682.65,
-        "aridity": 0.62,
-        "clay_pct": 29.5,
+        "elev_m": 297.0,
+        "slope_deg": 0.28,
+        "rain_mm": 907.11,
+        "pet_mm": 1757.83,
+        "aridity": 0.52,
+        "clay_pct": 29.91,
         "clay_iqr": [
-          26.3,
-          32.5
+          26.0,
+          33.2
         ],
-        "sand_pct": 37.98,
-        "ph": 6.73,
+        "sand_pct": 38.76,
+        "ph": 6.97,
         "ph_iqr": [
-          6.0,
-          7.1
+          6.5,
+          7.2
         ],
-        "soc_g_kg": 24.06,
-        "cec_cmol_kg": 23.62,
-        "cec_per_clay": 56.49,
-        "pawc_mm_m": 152.03
+        "soc_g_kg": 20.06,
+        "cec_cmol_kg": 26.03,
+        "cec_per_clay": 68.43,
+        "pawc_mm_m": 155.16
       }
     },
     {
@@ -427,7 +429,7 @@
       "summary": "Folded charnockite/khondalite hill belt with gravelly leached forest slopes, valley tank-fed rice, and high erosion sensitivity during cyclones.",
       "cells": 4481,
       "area_km2": 84129.0,
-      "area_pct": 1.79,
+      "area_pct": 2.57,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
       "dominant_aquifer": "Precambrian Crystalline Hard Rock",
@@ -478,9 +480,9 @@
       "color": "#3c7c80",
       "region": "Peninsula & Coast",
       "summary": "Fine illitic/mixed alluvial-marine clays in major river deltas and backwaters; fertile but exposed to drainage congestion, salinity, and acid-sulfate pockets.",
-      "cells": 12384,
-      "area_km2": 236637.0,
-      "area_pct": 5.02,
+      "cells": 4797,
+      "area_km2": 90891.0,
+      "area_pct": 2.77,
       "dominant_clay_min": "Illitic / Mixed Alluvial & Deltaic Clay",
       "dominant_clay_min_code": 3,
       "dominant_aquifer": "Alluvial Unconsolidated (High Storage)",
@@ -488,40 +490,40 @@
         {
           "code": 14,
           "name": "Unconsolidated Sediment (Alluvium/Sand)",
-          "pct": 82.0
+          "pct": 94.2
         },
         {
           "code": 1,
           "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 16.7
+          "pct": 3.2
         },
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 0.9
+          "pct": 2.1
         }
       ],
       "stats": {
-        "elev_m": 0.0,
-        "slope_deg": 0.0,
-        "rain_mm": 1338.06,
-        "pet_mm": 1648.46,
-        "aridity": 0.79,
-        "clay_pct": 32.42,
+        "elev_m": 11.0,
+        "slope_deg": 0.06,
+        "rain_mm": 1392.07,
+        "pet_mm": 1654.84,
+        "aridity": 0.81,
+        "clay_pct": 32.48,
         "clay_iqr": [
-          30.3,
-          35.3
+          30.5,
+          35.2
         ],
-        "sand_pct": 33.54,
-        "ph": 6.56,
+        "sand_pct": 34.37,
+        "ph": 6.58,
         "ph_iqr": [
-          6.1,
+          6.3,
           6.8
         ],
-        "soc_g_kg": 40.64,
-        "cec_cmol_kg": 23.94,
-        "cec_per_clay": 42.23,
-        "pawc_mm_m": 127.91
+        "soc_g_kg": 28.72,
+        "cec_cmol_kg": 21.34,
+        "cec_per_clay": 42.0,
+        "pawc_mm_m": 129.87
       }
     },
     {
@@ -531,9 +533,9 @@
       "color": "#d4bc73",
       "region": "Great Plains",
       "summary": "Thick Quaternary Himalayan alluvium under semi-arid/sub-humid climate; neutral-to-alkaline (pH 7.2\u20138.4), calcareous/kankar prone, heavily groundwater-irrigated.",
-      "cells": 16962,
-      "area_km2": 294590.0,
-      "area_pct": 6.25,
+      "cells": 15200,
+      "area_km2": 265050.0,
+      "area_pct": 8.09,
       "dominant_clay_min": "Illitic / Mixed Alluvial & Deltaic Clay",
       "dominant_clay_min_code": 3,
       "dominant_aquifer": "Alluvial Unconsolidated (High Storage)",
@@ -547,24 +549,24 @@
       "stats": {
         "elev_m": 218.0,
         "slope_deg": 0.05,
-        "rain_mm": 694.12,
-        "pet_mm": 1687.68,
-        "aridity": 0.41,
-        "clay_pct": 24.4,
+        "rain_mm": 687.59,
+        "pet_mm": 1701.86,
+        "aridity": 0.4,
+        "clay_pct": 24.5,
         "clay_iqr": [
-          22.5,
-          26.2
+          22.6,
+          26.3
         ],
-        "sand_pct": 39.87,
-        "ph": 7.56,
+        "sand_pct": 40.4,
+        "ph": 7.53,
         "ph_iqr": [
           7.3,
           7.9
         ],
-        "soc_g_kg": 13.26,
-        "cec_cmol_kg": 17.05,
-        "cec_per_clay": 53.39,
-        "pawc_mm_m": 178.27
+        "soc_g_kg": 13.25,
+        "cec_cmol_kg": 17.41,
+        "cec_per_clay": 53.61,
+        "pawc_mm_m": 182.15
       }
     },
     {
@@ -574,9 +576,9 @@
       "color": "#789982",
       "region": "Great Plains",
       "summary": "Finer illitic silt-clay alluvium with flood-renewed diara and seasonal tal backswamps; deeper monsoon moisture, lower pH eastward, under-realized yield gap.",
-      "cells": 17465,
-      "area_km2": 311696.0,
-      "area_pct": 6.61,
+      "cells": 14723,
+      "area_km2": 262635.0,
+      "area_pct": 8.01,
       "dominant_clay_min": "Illitic / Mixed Alluvial & Deltaic Clay",
       "dominant_clay_min_code": 3,
       "dominant_aquifer": "Alluvial Unconsolidated (High Storage)",
@@ -588,26 +590,26 @@
         }
       ],
       "stats": {
-        "elev_m": 69.0,
-        "slope_deg": 0.04,
-        "rain_mm": 1132.09,
-        "pet_mm": 1645.69,
-        "aridity": 0.71,
-        "clay_pct": 27.28,
+        "elev_m": 74.0,
+        "slope_deg": 0.03,
+        "rain_mm": 1106.42,
+        "pet_mm": 1658.6,
+        "aridity": 0.67,
+        "clay_pct": 26.98,
         "clay_iqr": [
           24.6,
-          30.5
+          29.6
         ],
-        "sand_pct": 30.64,
-        "ph": 6.86,
+        "sand_pct": 30.97,
+        "ph": 6.95,
         "ph_iqr": [
-          6.5,
+          6.6,
           7.2
         ],
-        "soc_g_kg": 19.52,
-        "cec_cmol_kg": 18.41,
-        "cec_per_clay": 45.33,
-        "pawc_mm_m": 178.08
+        "soc_g_kg": 19.13,
+        "cec_cmol_kg": 18.42,
+        "cec_per_clay": 46.95,
+        "pawc_mm_m": 181.83
       }
     },
     {
@@ -617,9 +619,9 @@
       "color": "#558a6d",
       "region": "Northeast",
       "summary": "Active tectonic braidplain constantly reset by Himalayan sediment; unlike western IGP, high rain keeps these young Entisols/Inceptisols acidic (pH 4.8\u20136.0).",
-      "cells": 7426,
-      "area_km2": 132368.0,
-      "area_pct": 2.81,
+      "cells": 4692,
+      "area_km2": 83219.0,
+      "area_pct": 2.54,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
       "dominant_aquifer": "Alluvial Unconsolidated (High Storage)",
@@ -627,40 +629,40 @@
         {
           "code": 14,
           "name": "Unconsolidated Sediment (Alluvium/Sand)",
-          "pct": 77.3
+          "pct": 76.3
         },
         {
           "code": 13,
           "name": "Siliciclastic Sedimentary (Sandstone/Shale)",
-          "pct": 17.0
+          "pct": 15.9
         },
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 3.2
+          "pct": 5.0
         }
       ],
       "stats": {
-        "elev_m": 57.0,
-        "slope_deg": 0.07,
-        "rain_mm": 2270.61,
-        "pet_mm": 1438.41,
-        "aridity": 1.54,
-        "clay_pct": 28.17,
+        "elev_m": 85.0,
+        "slope_deg": 0.11,
+        "rain_mm": 2227.59,
+        "pet_mm": 1442.08,
+        "aridity": 1.52,
+        "clay_pct": 27.94,
         "clay_iqr": [
           27.0,
-          29.6
+          29.0
         ],
-        "sand_pct": 36.88,
-        "ph": 5.52,
+        "sand_pct": 39.04,
+        "ph": 5.45,
         "ph_iqr": [
-          5.4,
-          5.7
+          5.3,
+          5.6
         ],
-        "soc_g_kg": 24.39,
-        "cec_cmol_kg": 18.79,
-        "cec_per_clay": 44.15,
-        "pawc_mm_m": 158.02
+        "soc_g_kg": 25.75,
+        "cec_cmol_kg": 18.15,
+        "cec_per_clay": 42.17,
+        "pawc_mm_m": 158.42
       }
     },
     {
@@ -672,7 +674,7 @@
       "summary": "Detached Peninsular Precambrian gneiss block capped by marine limestone and sandstone; extreme rainfall, karst conduits, and ultra-leached acidic plateau soils.",
       "cells": 1690,
       "area_km2": 30149.0,
-      "area_pct": 0.64,
+      "area_pct": 0.92,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
       "dominant_aquifer": "Himalayan / Fold-Thrust Mountain Springs",
@@ -723,9 +725,9 @@
       "color": "#4e6347",
       "region": "Northeast",
       "summary": "Young crumpled Tertiary shale/sandstone ranges (Nagaland, Manipur, Mizoram, Tripura, Arunachal foothills); steep, landslide-prone, Al-toxic acidic Ultisols.",
-      "cells": 9353,
-      "area_km2": 167261.0,
-      "area_pct": 3.55,
+      "cells": 4651,
+      "area_km2": 82889.0,
+      "area_pct": 2.53,
       "dominant_clay_min": "1:1 Kaolinite & Fe/Al Oxide (Lateritic)",
       "dominant_clay_min_code": 2,
       "dominant_aquifer": "Himalayan / Fold-Thrust Mountain Springs",
@@ -733,40 +735,40 @@
         {
           "code": 13,
           "name": "Siliciclastic Sedimentary (Sandstone/Shale)",
-          "pct": 42.2
+          "pct": 52.8
         },
         {
           "code": 11,
           "name": "Mixed Sedimentary Rocks",
-          "pct": 29.5
+          "pct": 26.4
         },
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 10.0
+          "pct": 12.4
         }
       ],
       "stats": {
-        "elev_m": 711.0,
-        "slope_deg": 2.76,
-        "rain_mm": 2053.59,
-        "pet_mm": 1475.87,
-        "aridity": 1.39,
-        "clay_pct": 29.63,
+        "elev_m": 828.0,
+        "slope_deg": 3.2,
+        "rain_mm": 2091.95,
+        "pet_mm": 1465.63,
+        "aridity": 1.42,
+        "clay_pct": 30.02,
         "clay_iqr": [
-          28.3,
-          31.1
+          28.7,
+          31.4
         ],
-        "sand_pct": 34.35,
-        "ph": 5.34,
+        "sand_pct": 33.36,
+        "ph": 5.28,
         "ph_iqr": [
           5.2,
           5.4
         ],
-        "soc_g_kg": 43.72,
-        "cec_cmol_kg": 20.55,
-        "cec_per_clay": 32.63,
-        "pawc_mm_m": 150.71
+        "soc_g_kg": 42.5,
+        "cec_cmol_kg": 20.06,
+        "cec_per_clay": 32.29,
+        "pawc_mm_m": 152.31
       }
     },
     {
@@ -776,9 +778,9 @@
       "color": "#e3cfa0",
       "region": "West Arid",
       "summary": "Wind-reworked quartz sands and weak calcareous Aridisols (<400 mm rain); extreme permeability, minimal SOC (<3 g/kg), wind erosion, and scarce recharge.",
-      "cells": 17262,
-      "area_km2": 302148.0,
-      "area_pct": 6.41,
+      "cells": 11754,
+      "area_km2": 205952.0,
+      "area_pct": 6.28,
       "dominant_clay_min": "Illitic / Mixed Alluvial & Deltaic Clay",
       "dominant_clay_min_code": 3,
       "dominant_aquifer": "Arid Sand / Evaporite / Saline Margin",
@@ -786,40 +788,40 @@
         {
           "code": 14,
           "name": "Unconsolidated Sediment (Alluvium/Sand)",
-          "pct": 88.7
+          "pct": 85.7
         },
         {
           "code": 11,
           "name": "Mixed Sedimentary Rocks",
-          "pct": 6.2
+          "pct": 8.4
         },
         {
           "code": 13,
           "name": "Siliciclastic Sedimentary (Sandstone/Shale)",
-          "pct": 2.7
+          "pct": 3.5
         }
       ],
       "stats": {
-        "elev_m": 173.0,
-        "slope_deg": 0.08,
-        "rain_mm": 305.45,
+        "elev_m": 204.0,
+        "slope_deg": 0.09,
+        "rain_mm": 345.89,
         "pet_mm": 1819.3,
-        "aridity": 0.17,
-        "clay_pct": 23.41,
+        "aridity": 0.19,
+        "clay_pct": 23.55,
         "clay_iqr": [
-          22.0,
-          25.1
+          22.2,
+          24.9
         ],
-        "sand_pct": 52.11,
-        "ph": 7.93,
+        "sand_pct": 53.06,
+        "ph": 7.9,
         "ph_iqr": [
           7.8,
           8.0
         ],
-        "soc_g_kg": 5.93,
-        "cec_cmol_kg": 14.08,
-        "cec_per_clay": 52.98,
-        "pawc_mm_m": 136.92
+        "soc_g_kg": 6.01,
+        "cec_cmol_kg": 14.04,
+        "cec_per_clay": 52.26,
+        "pawc_mm_m": 136.65
       }
     },
     {
@@ -829,9 +831,9 @@
       "color": "#dbd9cf",
       "region": "West Arid",
       "summary": "Hyper-saline mudflats, gypsum/halite crusts, and alkaline salt margins bordering Banni grasslands; drainage-blocked and inhospitable to conventional crops.",
-      "cells": 3279,
-      "area_km2": 59297.0,
-      "area_pct": 1.26,
+      "cells": 2054,
+      "area_km2": 37179.0,
+      "area_pct": 1.13,
       "dominant_clay_min": "Illitic / Mixed Alluvial & Deltaic Clay",
       "dominant_clay_min_code": 3,
       "dominant_aquifer": "Alluvial Unconsolidated (High Storage)",
@@ -839,40 +841,40 @@
         {
           "code": 14,
           "name": "Unconsolidated Sediment (Alluvium/Sand)",
-          "pct": 84.7
-        },
-        {
-          "code": 1,
-          "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 5.8
+          "pct": 88.4
         },
         {
           "code": 13,
           "name": "Siliciclastic Sedimentary (Sandstone/Shale)",
-          "pct": 3.6
+          "pct": 5.8
+        },
+        {
+          "code": 11,
+          "name": "Mixed Sedimentary Rocks",
+          "pct": 5.1
         }
       ],
       "stats": {
-        "elev_m": 4.0,
+        "elev_m": 3.0,
         "slope_deg": 0.02,
         "rain_mm": 511.88,
         "pet_mm": 1665.34,
         "aridity": 0.31,
-        "clay_pct": 23.76,
+        "clay_pct": 22.36,
         "clay_iqr": [
-          21.9,
-          27.0
+          21.0,
+          24.0
         ],
-        "sand_pct": 43.86,
-        "ph": 7.44,
+        "sand_pct": 46.38,
+        "ph": 7.35,
         "ph_iqr": [
-          7.3,
-          7.6
+          7.2,
+          7.5
         ],
-        "soc_g_kg": 10.92,
-        "cec_cmol_kg": 18.28,
-        "cec_per_clay": 60.88,
-        "pawc_mm_m": 107.2
+        "soc_g_kg": 11.81,
+        "cec_cmol_kg": 23.64,
+        "cec_per_clay": 88.71,
+        "pawc_mm_m": 103.02
       }
     },
     {
@@ -882,50 +884,50 @@
       "color": "#73899e",
       "region": "Himalaya",
       "summary": "High-relief crystalline, sedimentary, and glacial terrain (>1,500 m); shallow skeletal Leptosols/Cambisols, cryic/cool SOC accumulation, spring-fed hydrology.",
-      "cells": 41699,
-      "area_km2": 696326.0,
-      "area_pct": 14.77,
+      "cells": 20461,
+      "area_km2": 339394.0,
+      "area_pct": 10.35,
       "dominant_clay_min": "Coarse Sandy / Skeletal / Evaporitic",
       "dominant_clay_min_code": 5,
       "dominant_aquifer": "Himalayan / Fold-Thrust Mountain Springs",
       "top_lithology": [
         {
+          "code": 1,
+          "name": "Acid Plutonics (Granite/Granodiorite)",
+          "pct": 27.2
+        },
+        {
           "code": 11,
           "name": "Mixed Sedimentary Rocks",
-          "pct": 24.5
+          "pct": 22.4
         },
         {
           "code": 10,
           "name": "Metamorphics (Gneiss/Schist/Charnockite)",
-          "pct": 23.2
-        },
-        {
-          "code": 1,
-          "name": "Acid Plutonics (Granite/Granodiorite)",
-          "pct": 22.6
+          "pct": 22.0
         }
       ],
       "stats": {
-        "elev_m": 4400.0,
-        "slope_deg": 5.34,
-        "rain_mm": 917.51,
-        "pet_mm": 1327.13,
-        "aridity": 0.68,
-        "clay_pct": 20.69,
+        "elev_m": 4183.0,
+        "slope_deg": 5.84,
+        "rain_mm": 787.68,
+        "pet_mm": 1285.14,
+        "aridity": 0.63,
+        "clay_pct": 21.57,
         "clay_iqr": [
-          16.8,
-          25.3
+          18.6,
+          25.9
         ],
-        "sand_pct": 40.19,
-        "ph": 6.92,
+        "sand_pct": 39.24,
+        "ph": 6.94,
         "ph_iqr": [
-          6.2,
-          7.6
+          6.1,
+          7.5
         ],
-        "soc_g_kg": 52.46,
-        "cec_cmol_kg": 24.23,
-        "cec_per_clay": 49.84,
-        "pawc_mm_m": 162.47
+        "soc_g_kg": 57.21,
+        "cec_cmol_kg": 24.67,
+        "cec_per_clay": 47.11,
+        "pawc_mm_m": 160.23
       }
     }
   ]

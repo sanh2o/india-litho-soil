@@ -33,9 +33,10 @@ def copy_sanitized(src: Path, dst: Path) -> None:
 
 
 def main() -> int:
-    if STAGE.exists():
-        shutil.rmtree(STAGE)
     STAGE.mkdir(parents=True, exist_ok=True)
+    for old in STAGE.iterdir():  # keep .git, so an update is a new commit on the published history
+        if old.name != ".git":
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
 
     # 1. Copy static web app -> site/ (exclude large MP4 video output; keep static stills if desired)
     for fp in WEB.rglob("*"):

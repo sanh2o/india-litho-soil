@@ -19,7 +19,11 @@ PY = sys.executable
 def test_derived_files_exist_and_counts():
     sgfu = json.loads((DERIVED / "sgfu_summary.json").read_text())
     assert len(sgfu["provinces"]) == 18
-    assert sgfu["total_area_km2"] > 2_800_000
+    # Shares are shares of India (official area 3,287,263 km2), not of the whole grid with sea and neighbours
+    assert abs(sgfu["total_area_km2"] / 3_287_263 - 1) < 0.01
+    assert abs(sum(p["area_pct"] for p in sgfu["provinces"]) - 100.0) < 0.1
+    assert abs(sum(p["area_km2"] for p in sgfu["provinces"]) - sgfu["total_area_km2"]) < 20
+    assert (WEB / "data" / "sgfu_summary.json").read_text() == (DERIVED / "sgfu_summary.json").read_text()
 
     basins = json.loads((DERIVED / "basins_511_lithosoil.json").read_text())
     assert basins["count"] == 511 and len(basins["basins"]) == 511

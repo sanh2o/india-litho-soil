@@ -186,12 +186,101 @@ def _rasterize_climate(valid_mask: np.ndarray) -> dict[str, np.ndarray]:
     return {"rain_mm": rain, "jjas_mm": jjas, "pet_mm": pet, "aridity": aridity}
 
 
+def india_mask() -> np.ndarray:
+    """Cells whose centre lies inside India. The DEM's own mask also covers sea and neighbouring countries."""
+    shapes = [(geom, 1) for _attrs, geom in read_shapefile(DATAMEET_DIST_SHP) if geom is not None and not geom.is_empty]
+    return rasterize(shapes, out_shape=(ROWS, COLS), transform=TRANSFORM_4KM, fill=0, dtype="uint8") == 1
+
+
+def write_summary() -> None:
+    """Area share and medians of the 18 SGFUs inside India, from the saved master grid."""
+    with np.load(MASTER_NPZ) as z:
+        g = {k: z[k] for k in z.files}
+    valid, sgfu, lith, clay_min, aquifer = g["valid"], g["sgfu_id"], g["lith_code"], g["clay_min"], g["aquifer_code"]
+    elev, slope, cec_per_clay, pawc_mm_m = g["elev_m"], g["slope_deg"], g["cec_per_clay"], g["pawc_mm_m"]
+    area_km2 = GridSpec().cell_area_km2().astype(np.float64)
+    india = valid & india_mask()
+    tex_sum = g["clay_0_5"] + g["sand_0_5"] + g["silt_0_5"]
+    vtex = tex_sum[india & np.isfinite(tex_sum)]
+    pct_95_105 = float(((vtex >= 95.0) & (vtex <= 105.0)).mean() * 100.0)
+
+    provinces = []
+    total_area = float(area_km2[india].sum())
+    for s in SGFU_LIST:
+        m = india & (sgfu == s["id"])
+        n = int(m.sum())
+        area = float(area_km2[m].sum())
+        if n == 0:
+            provinces.append({**s, "cells": 0, "area_km2": 0.0, "area_pct": 0.0, "stats": {}})
+            continue
+        def med(a):
+            vals = a[m]
+            vals = vals[np.isfinite(vals)]
+            return round(float(np.median(vals)), 2) if vals.size else None
+        def iqr(a):
+            vals = a[m]
+            vals = vals[np.isfinite(vals)]
+            if not vals.size:
+                return None
+            q25, q75 = np.percentile(vals, [25, 75])
+            return [round(float(q25), 1), round(float(q75), 1)]
+        l_u, l_c = np.unique(lith[m], return_counts=True)
+        top_lith = sorted(zip(l_u.tolist(), l_c.tolist()), key=lambda x: -x[1])[:3]
+        cm_u, cm_c = np.unique(clay_min[m], return_counts=True)
+        dom_cm = int(cm_u[np.argmax(cm_c)])
+        aq_u, aq_c = np.unique(aquifer[m], return_counts=True)
+        dom_aq = int(aq_u[np.argmax(aq_c)])
+        provinces.append({
+            **s,
+            "cells": n,
+            "area_km2": round(area, 0),
+            "area_pct": round(area / total_area * 100.0, 2),
+            "dominant_clay_min": CLAY_MIN_NAMES.get(dom_cm, "Unknown"),
+            "dominant_clay_min_code": dom_cm,
+            "dominant_aquifer": AQUIFER_NAMES.get(dom_aq, "Unknown"),
+            "top_lithology": [
+                {"code": int(k), "name": LITH_NAMES.get(int(k), "?"), "pct": round(c / n * 100.0, 1)}
+                for k, c in top_lith
+            ],
+            "stats": {
+                "elev_m": med(elev),
+                "slope_deg": med(slope),
+                "rain_mm": med(g["rain_mm"]),
+                "pet_mm": med(g["pet_mm"]),
+                "aridity": med(g["aridity"]),
+                "clay_pct": med(g["clay_0_5"]),
+                "clay_iqr": iqr(g["clay_0_5"]),
+                "sand_pct": med(g["sand_0_5"]),
+                "ph": med(g["ph_0_5"]),
+                "ph_iqr": iqr(g["ph_0_5"]),
+                "soc_g_kg": med(g["soc_0_5"]),
+                "cec_cmol_kg": med(g["cec_0_5"]),
+                "cec_per_clay": med(cec_per_clay),
+                "pawc_mm_m": med(pawc_mm_m),
+            },
+        })
+        print(f"  SGFU {s['id']:2d} {s['short']:22s}: {n:6d} cells ({area/total_area*100:5.2f}%) clay={med(g['clay_0_5'])}% pH={med(g['ph_0_5'])} rain={med(g['rain_mm'])}mm", flush=True)
+
+    summary = {
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "scope": "Inside India (Survey of India boundary, DataMeet Census 2011 districts). The 4 km grid also covers sea and neighbouring countries; they are not counted here.",
+        "valid_cells": int(valid.sum()),
+        "india_cells": int(india.sum()),
+        "total_area_km2": round(total_area, 0),
+        "texture_sum_pct_in_95_105": round(pct_95_105, 2),
+        "provinces": provinces,
+    }
+    (DERIVED_DIR / "sgfu_summary.json").write_text(json.dumps(summary, indent=2))
+
+
 def main() -> int:
+    if "--summary-only" in sys.argv[1:]:  # recompute sgfu_summary.json without rebuilding the grid
+        write_summary()
+        return 0
     DERIVED_DIR.mkdir(parents=True, exist_ok=True)
     spec = GridSpec()
     lats = spec.lats()
     lons = spec.lons()
-    area_km2 = spec.cell_area_km2()
 
     print("[1/4] Loading DEM 4 km & computing slope...", flush=True)
     elev, valid = load_dem_4km()
@@ -299,72 +388,7 @@ def main() -> int:
     pct_95_105 = float(((vtex >= 95.0) & (vtex <= 105.0)).mean() * 100.0)
     print(f"  Texture sum check: median={float(np.median(vtex)):.2f}% | in [95,105]={pct_95_105:.2f}%", flush=True)
 
-    # Summarize SGFU provinces
-    provinces = []
-    total_area = float(area_km2[valid].sum())
-    for s in SGFU_LIST:
-        m = valid & (sgfu == s["id"])
-        n = int(m.sum())
-        area = float(area_km2[m].sum())
-        if n == 0:
-            provinces.append({**s, "cells": 0, "area_km2": 0.0, "area_pct": 0.0, "stats": {}})
-            continue
-        def med(a):
-            vals = a[m]
-            vals = vals[np.isfinite(vals)]
-            return round(float(np.median(vals)), 2) if vals.size else None
-        def iqr(a):
-            vals = a[m]
-            vals = vals[np.isfinite(vals)]
-            if not vals.size:
-                return None
-            q25, q75 = np.percentile(vals, [25, 75])
-            return [round(float(q25), 1), round(float(q75), 1)]
-        l_u, l_c = np.unique(lith[m], return_counts=True)
-        top_lith = sorted(zip(l_u.tolist(), l_c.tolist()), key=lambda x: -x[1])[:3]
-        cm_u, cm_c = np.unique(clay_min[m], return_counts=True)
-        dom_cm = int(cm_u[np.argmax(cm_c)])
-        aq_u, aq_c = np.unique(aquifer[m], return_counts=True)
-        dom_aq = int(aq_u[np.argmax(aq_c)])
-        provinces.append({
-            **s,
-            "cells": n,
-            "area_km2": round(area, 0),
-            "area_pct": round(area / total_area * 100.0, 2),
-            "dominant_clay_min": CLAY_MIN_NAMES.get(dom_cm, "Unknown"),
-            "dominant_clay_min_code": dom_cm,
-            "dominant_aquifer": AQUIFER_NAMES.get(dom_aq, "Unknown"),
-            "top_lithology": [
-                {"code": int(k), "name": LITH_NAMES.get(int(k), "?"), "pct": round(c / n * 100.0, 1)}
-                for k, c in top_lith
-            ],
-            "stats": {
-                "elev_m": med(elev),
-                "slope_deg": med(slope),
-                "rain_mm": med(clim["rain_mm"]),
-                "pet_mm": med(clim["pet_mm"]),
-                "aridity": med(clim["aridity"]),
-                "clay_pct": med(sg_arrays["clay_0_5"]),
-                "clay_iqr": iqr(sg_arrays["clay_0_5"]),
-                "sand_pct": med(sg_arrays["sand_0_5"]),
-                "ph": med(sg_arrays["ph_0_5"]),
-                "ph_iqr": iqr(sg_arrays["ph_0_5"]),
-                "soc_g_kg": med(sg_arrays["soc_0_5"]),
-                "cec_cmol_kg": med(sg_arrays["cec_0_5"]),
-                "cec_per_clay": med(cec_per_clay),
-                "pawc_mm_m": med(pawc_mm_m),
-            },
-        })
-        print(f"  SGFU {s['id']:2d} {s['short']:22s}: {n:6d} cells ({area/total_area*100:5.2f}%) clay={med(sg_arrays['clay_0_5'])}% pH={med(sg_arrays['ph_0_5'])} rain={med(clim['rain_mm'])}mm", flush=True)
-
-    summary = {
-        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "valid_cells": int(valid.sum()),
-        "total_area_km2": round(total_area, 0),
-        "texture_sum_pct_in_95_105": round(pct_95_105, 2),
-        "provinces": provinces,
-    }
-    (DERIVED_DIR / "sgfu_summary.json").write_text(json.dumps(summary, indent=2))
+    write_summary()
     print(f"Done! Saved {MASTER_NPZ.name} ({MASTER_NPZ.stat().st_size/1e6:.2f} MB) and sgfu_summary.json", flush=True)
     return 0
 
