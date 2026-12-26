@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IndiaLithoSoil v0.2 — 9:16 Vertical Short</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f6f4ef; color: #1c1b18; font-family: system-ui, -apple-system, sans-serif; }
+    #frame { width: 1080px; height: 1920px; position: relative; padding: 72px 58px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kicker { font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: #a83c2a; }
+    .title { font-family: Georgia, serif; font-size: 62px; line-height: 1.08; margin-top: 14px; letter-spacing: -0.02em; }
+    .sub { font-size: 31px; line-height: 1.35; color: #4a463d; margin-top: 18px; }
+    .viz-box { width: 964px; height: 1080px; background: #efeae0; border: 2px solid #d4cdc0; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; }
+    canvas, svg { display: block; }
+    .footer { display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: #5d594f; border-top: 2px solid #d4cdc0; padding-top: 22px; }
+    .progress { position: absolute; bottom: 0; left: 0; height: 10px; background: #a83c2a; }
+    .chip { display: inline-block; padding: 8px 18px; border-radius: 999px; background: #1c1b18; color: #fff; font-size: 24px; font-weight: 700; }
+    .legend-bar { position: absolute; bottom: 26px; left: 26px; right: 26px; background: rgba(251,250,247,0.92); padding: 16px 22px; border-radius: 14px; font-size: 24px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; border: 1px solid #d4cdc0; }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <div>
+      <div class="kicker" id="kicker">MINERAL ATLAS &middot; INDIA</div>
+      <h1 class="title" id="title">Textbook maps show 4 soils.</h1>
+      <p class="sub" id="sub">India&rsquo;s bedrock and monsoon actually manufacture 18 distinct provinces.</p>
+    </div>
+    <div class="viz-box" id="vizBox">
+      <canvas id="mapCanvas" width="960" height="1025"></canvas>
+      <div id="svgOverlay" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#fbfaf7;"></div>
+      <div class="legend-bar" id="legBar"></div>
+    </div>
+    <div class="footer">
+      <span id="footLeft">IndiaLithoSoil v0.2 &middot; SoilGrids + GLiM + GRACE-FO</span>
+      <span class="chip" id="chapChip">1 / 4</span>
+    </div>
+    <div class="progress" id="prog" style="width:0%"></div>
+  </div>
+  <script src="short.js"></script>
+</body>
+</html>

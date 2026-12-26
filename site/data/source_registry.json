@@ -1,0 +1,438 @@
+{
+  "generated_utc": "2026-12-26T15:36:11Z",
+  "project": "IndiaLithoSoil",
+  "counts": {
+    "total": 22,
+    "tier0_local": 7,
+    "tier1_open_ingested": 6,
+    "tier1_open_extensible": 3,
+    "tier2_geofenced_placeholder": 6
+  },
+  "sources": [
+    {
+      "id": "copernicus_glo90",
+      "tier": "tier0_local",
+      "name": "Copernicus DEM GLO-90 (India 4 km raster)",
+      "domain": "Terrain",
+      "provider": "ESA / Copernicus (via IndiaGeoHarness)",
+      "resolution": "90 m native -> 0.04 deg (~4.4 km)",
+      "variables": [
+        "elevation_m",
+        "slope_deg"
+      ],
+      "access_status": "verified_local",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "role": "Slope, orographic belt, topographic catena, and elevation cutoff for aquifers/SGFUs."
+    },
+    {
+      "id": "imd_rain_temp",
+      "tier": "tier0_local",
+      "name": "IMD Gridded Rainfall & Temperature Climatology",
+      "domain": "Climate",
+      "provider": "India Meteorological Department (via TeraIndia/monsoon-water)",
+      "resolution": "0.25 deg rain / 1.0 deg temp -> 641 districts (1901\u20132025)",
+      "variables": [
+        "annual_rain_mm",
+        "jjas_rain_mm",
+        "pet_mm",
+        "aridity_p_pet"
+      ],
+      "access_status": "verified_local",
+      "url": "https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html",
+      "role": "Separates leaching regimes (laterite vs Vertisol vs Aridisol) over identical parent rock."
+    },
+    {
+      "id": "camels_ind_v2",
+      "tier": "tier0_local",
+      "name": "CAMELS-IND v2.2 Soil & Geology Attributes",
+      "domain": "Validation / Hydrology",
+      "provider": "IIT Roorkee (via GlobalFloodBench)",
+      "resolution": "242 Peninsular gauged catchments",
+      "variables": [
+        "clay",
+        "sand",
+        "silt",
+        "soc",
+        "awc",
+        "depth",
+        "geol_class_1st",
+        "porosity",
+        "permeability"
+      ],
+      "access_status": "verified_local",
+      "url": "https://zenodo.org/records/10935613",
+      "role": "Independent empirical cross-validation of our 4 km SoilGrids + GLiM basin aggregation."
+    },
+    {
+      "id": "osm_spine_quarries_forests",
+      "tier": "tier0_local",
+      "name": "OpenStreetMap India Quarries & Protected Forests",
+      "domain": "Land Use / Bedrock Exposure",
+      "provider": "OSM (via IndiaGeoHarness extract 2026-11-15)",
+      "resolution": "10,430 quarries; 1,288 protected forest polygons",
+      "variables": [
+        "quarry_count",
+        "forest_count"
+      ],
+      "access_status": "verified_local",
+      "url": "https://download.geofabrik.de/asia/india.html",
+      "role": "Direct ground proxy for exposed extractable rock/stone and forested district context."
+    },
+    {
+      "id": "datameet_districts_641",
+      "tier": "tier0_local",
+      "name": "DataMeet Census 2011 District Polygons",
+      "domain": "Boundaries",
+      "provider": "DataMeet India Community",
+      "resolution": "641 district polygons",
+      "variables": [
+        "district_id",
+        "district",
+        "state",
+        "centroid"
+      ],
+      "access_status": "verified_local",
+      "url": "https://github.com/datameet/maps",
+      "role": "Primary spatial aggregation key for future IndiaAgriSim / TeraIndia agri-ceiling."
+    },
+    {
+      "id": "india_water_sim_511",
+      "tier": "tier0_local",
+      "name": "IndiaWaterSim 511 Sub-Basin Network",
+      "domain": "Boundaries / Hydrology",
+      "provider": "IndiaWaterSim (read-only)",
+      "resolution": "511 sub-basins (242 CAMELS + 269 GLO-90 D8)",
+      "variables": [
+        "basin_id",
+        "area_km2",
+        "down_idx",
+        "kge_cal_val"
+      ],
+      "access_status": "verified_local",
+      "url": "https://sanh2o.github.io/india-water-sim/",
+      "role": "Primary spatial aggregation key providing HBV FC / bypass-cracking soil priors."
+    },
+    {
+      "id": "soi_boundary",
+      "tier": "tier0_local",
+      "name": "Survey of India Outer & 36-State Boundary",
+      "domain": "Boundaries",
+      "provider": "Survey of India (via IndiaGeoHarness)",
+      "resolution": "Vector GeoJSON",
+      "variables": [
+        "outer_rings",
+        "states"
+      ],
+      "access_status": "verified_local",
+      "url": "https://onlinemaps.surveyofindia.gov.in/",
+      "role": "Cartographic outer frame and state boundary context for Pan-India Observatory."
+    },
+    {
+      "id": "isric_soilgrids_v2",
+      "tier": "tier1_open_ingested",
+      "name": "ISRIC SoilGrids v2.0 (1 km COGs + WRB)",
+      "domain": "Soil Properties",
+      "provider": "ISRIC \u2014 World Soil Information",
+      "resolution": "1,000 m global -> 0.04 deg India (0\u20135 cm, 30\u201360 cm clay)",
+      "variables": [
+        "clay",
+        "sand",
+        "silt",
+        "phh2o",
+        "soc",
+        "cec",
+        "bdod",
+        "cfvo",
+        "wv0033",
+        "wv1500",
+        "wrb"
+      ],
+      "access_status": "ingested",
+      "url": "https://files.isric.org/soilgrids/latest/",
+      "role": "Core soil physics: texture, pH, organic carbon, CEC activity ratio (Two Clays), and PAWC."
+    },
+    {
+      "id": "usgs_glim_lithology",
+      "tier": "tier1_open_ingested",
+      "name": "USGS EcoTapestry / GLiM Surface Lithology",
+      "domain": "Geology / Bedrock",
+      "provider": "USGS / OpenGeoHub (Zenodo 1464846)",
+      "resolution": "250 m clipped India + 0.04 deg mode",
+      "variables": [
+        "lith_code_1_to_15"
+      ],
+      "access_status": "ingested",
+      "url": "https://zenodo.org/records/1464846",
+      "role": "Parent bedrock class (Deccan basalt vs Precambrian granite/gneiss vs Purana vs Gondwana vs alluvium)."
+    },
+    {
+      "id": "fao_hwsd_v2",
+      "tier": "tier1_open_ingested",
+      "name": "FAO Harmonized World Soil Database v2.0",
+      "domain": "Soil Mapping Units",
+      "provider": "FAO / IIASA",
+      "resolution": "1,000 m global clipped to India",
+      "variables": [
+        "hwsd2_smu_id",
+        "root_depth_cm",
+        "drainage",
+        "ece",
+        "esp"
+      ],
+      "access_status": "ingested",
+      "url": "https://gaez.fao.org/pages/hwsd",
+      "role": "Cross-check soil mapping unit boundaries, rooting depth, salinity, and drainage classes."
+    },
+    {
+      "id": "sentinel2_l2a_stac",
+      "tier": "tier1_open_ingested",
+      "name": "Sentinel-2 L2A Dry-Season Type-Locality Chips",
+      "domain": "Satellite / Optical+SWIR",
+      "provider": "ESA Copernicus via AWS Earth Search STAC",
+      "resolution": "10\u201320 m native -> 12 curated 25\u00d725 km chips (RGB + SWIR)",
+      "variables": [
+        "rgb_composite",
+        "swir_geol_composite",
+        "clay_mineral_ratio",
+        "iron_oxide_ratio",
+        "ndvi"
+      ],
+      "access_status": "ingested",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+      "role": "Visual & spectral confirmation of bare-soil clays, iron-oxide laterites, granite tors, deltas, and evaporites."
+    },
+    {
+      "id": "nasa_grace_fo",
+      "tier": "tier1_open_ingested",
+      "name": "GRACE / GRACE-FO 20-Yr TWS Trend (Kvas et al. 2024)",
+      "domain": "Groundwater / Gravity",
+      "provider": "TU Graz / GFZ / Zenodo 18588536 (doi:10.1093/gji/ggad468)",
+      "resolution": "0.25 deg global NetCDF (2002-04 to 2021-01) -> 0.04 deg India",
+      "variables": [
+        "grace_tws_mm_yr"
+      ],
+      "access_status": "ingested",
+      "url": "https://zenodo.org/records/18588536",
+      "role": "Open satellite constraint on regional groundwater mining (e.g., NW India Punjab/Haryana depletion hotspot vs central/peninsular India)."
+    },
+    {
+      "id": "glhymps_v2",
+      "tier": "tier1_open_extensible",
+      "name": "GLHYMPS v2.0 Global Hydrogeology",
+      "domain": "Hydrogeology",
+      "provider": "Huscroft et al. (Borealis Dataverse)",
+      "resolution": "Vector polygons (~2.6 GB global zip)",
+      "variables": [
+        "log_permeability_m2",
+        "porosity"
+      ],
+      "access_status": "open_extensible",
+      "url": "https://doi.org/10.5683/SP2/TTJNIU",
+      "role": "Subsurface permeability & porosity priors for IndiaWaterSim K2/PERC deep drainage (deferred for disk budget)."
+    },
+    {
+      "id": "pelletier_regolith",
+      "tier": "tier1_open_ingested",
+      "name": "SoilGrids / Pelletier Bedrock & Regolith Depth (BDRICM/BDTICM)",
+      "domain": "Regolith Depth",
+      "provider": "ISRIC SoilGrids (2017) / Pelletier et al.",
+      "resolution": "1 km global -> 0.04 deg India (cm R-horizon & m absolute depth)",
+      "variables": [
+        "bdr_cm",
+        "bdt_m"
+      ],
+      "access_status": "ingested",
+      "url": "https://files.isric.org/soilgrids/former/2017-03-10/aggregated/1km/",
+      "role": "Rooting-zone depth to R horizon (0\u2013200 cm) and total regolith/sedimentary thickness (m) separating shallow rocky hilltops from deep basins."
+    },
+    {
+      "id": "nasa_power_par",
+      "tier": "tier1_open_extensible",
+      "name": "NASA POWER Agroclimatology (PAR & Solar)",
+      "domain": "Radiation / Climate",
+      "provider": "NASA LaRC",
+      "resolution": "0.5 deg global REST API",
+      "variables": [
+        "ALLSKY_SFC_PAR_TOT",
+        "ALLSKY_SFC_SW_DWN"
+      ],
+      "access_status": "open_extensible",
+      "url": "https://power.larc.nasa.gov/",
+      "role": "Photosynthetic radiation driver for TeraIndia/agri-ceiling Y_photo and Y_p layers."
+    },
+    {
+      "id": "esa_worldcover_10m",
+      "tier": "tier1_open_extensible",
+      "name": "ESA WorldCover 2021 (10 m Land Cover)",
+      "domain": "Land Cover",
+      "provider": "ESA / AWS Open Data",
+      "resolution": "10 m global COGs",
+      "variables": [
+        "cropland_frac",
+        "forest_frac",
+        "bare_frac",
+        "built_frac"
+      ],
+      "access_status": "open_extensible",
+      "url": "https://esa-worldcover.org/",
+      "role": "Masks agricultural bare soil vs forest canopy inside 250 m\u20134 km soil cells."
+    },
+    {
+      "id": "gsi_bhukosh",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "GSI Bhukosh (1:50k / 1:250k Geology & Lineaments)",
+      "domain": "Official Geology",
+      "provider": "Geological Survey of India",
+      "resolution": "1:50,000 \u2013 1:250,000 vector polygons & faults",
+      "variables": [
+        "formation_name",
+        "lithostratigraphy",
+        "lineament_density",
+        "mineral_belts"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://bhukosh.gsi.gov.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/gsi_lithology_50k.parquet",
+        "key": "geometry + formation + age + lith_group"
+      },
+      "role": "Replaces global GLiM simplifications with Indian formations (e.g., Deccan flows, Gondwana coal seams, Vindhyan/Cuddapah). Probed TCP timeout from orch (IndiaEarthAtlas access_matrix.csv)."
+    },
+    {
+      "id": "nbsslup_bhoomi",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "ICAR-NBSS&LUP / Bhoomi GeoPortal Soil Series",
+      "domain": "Official Indian Soils",
+      "provider": "ICAR-NBSS&LUP, Nagpur",
+      "resolution": "1:250,000 national / 1:50,000 state soil series",
+      "variables": [
+        "soil_series",
+        "depth_class",
+        "drainage",
+        "erosion_class",
+        "taxonomy_usda"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://bhoomigeoportal-nbsslup.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/nbsslup_series.parquet",
+        "key": "district_code + series_name + usda_suborder + depth_cm"
+      },
+      "role": "Adds local series depth, calcareousness, and USDA Vertisol/Alfisol/Ultisol/Inceptisol taxonomy absent from SoilGrids."
+    },
+    {
+      "id": "moafw_soil_health_card",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "MoA&FW Soil Health Card (SHC) District Summaries",
+      "domain": "Micronutrients & Fertility",
+      "provider": "Ministry of Agriculture & Farmers Welfare",
+      "resolution": "District / Block lab-tested composite samples",
+      "variables": [
+        "pct_deficient_N",
+        "pct_deficient_P",
+        "pct_deficient_K",
+        "pct_deficient_S",
+        "pct_deficient_Zn",
+        "pct_deficient_B",
+        "pct_deficient_Fe"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://soilhealth.dac.gov.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/shc_district_summary.csv",
+        "key": "censuscode,year,pct_def_zn,pct_def_b,pct_def_s,pct_def_fe,pct_def_n,pct_def_p,pct_def_k"
+      },
+      "role": "Critical ground-lab gap: optical/SWIR satellites CANNOT measure bioavailable Zn, B, S, or N-P-K."
+    },
+    {
+      "id": "cgwb_dynamic_gw",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "CGWB Dynamic Ground Water Resource Assessment",
+      "domain": "Groundwater Governance",
+      "provider": "Central Ground Water Board",
+      "resolution": "~6,500\u20137,000 assessment blocks/talukas + piezometers",
+      "variables": [
+        "extractable_recharge_ham",
+        "annual_draft_ham",
+        "stage_of_extraction_pct",
+        "category_safe_oe"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://cgwb.gov.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/cgwb_blocks.csv",
+        "key": "state,district,block,recharge_ham,draft_ham,stage_pct,category"
+      },
+      "role": "Authoritative indirect draft norms & safe/over-exploited status. Probed TCP timeout from orch (IndiaEarthAtlas access_matrix.csv)."
+    },
+    {
+      "id": "india_wris",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "India-WRIS Borewell & Water Quality Time Series",
+      "domain": "Hydrology / Water Quality",
+      "provider": "CWC / NRSC India-WRIS",
+      "resolution": "Station-level quarterly piezometers & EC/F/NO3/As",
+      "variables": [
+        "water_level_mbgl",
+        "ec_us_cm",
+        "fluoride_mg_l",
+        "nitrate_mg_l",
+        "arsenic_ug_l"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://indiawris.gov.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/wris_gw_quality.csv",
+        "key": "station_id,lat,lon,date,wl_mbgl,ec,fluoride,nitrate"
+      },
+      "role": "Pairs geogenic fluoride/arsenic/salinity with aquifer rock classes. Probed TCP timeout from orch."
+    },
+    {
+      "id": "icar_cssri_salinity",
+      "tier": "tier2_geofenced_placeholder",
+      "name": "ICAR-CSSRI Salt-Affected Soils Atlas",
+      "domain": "Salinity / Sodicity",
+      "provider": "ICAR-Central Soil Salinity Research Institute, Karnal",
+      "resolution": "District / State saline vs sodic area (ha)",
+      "variables": [
+        "saline_ha",
+        "sodic_alkali_ha",
+        "saline_sodic_ha"
+      ],
+      "access_status": "geofenced_placeholder",
+      "url": "https://cssri.res.in/",
+      "drop_in_schema": {
+        "file": "data/raw/india_drops/cssri_salt_affected.csv",
+        "key": "state,district,saline_ha,sodic_ha"
+      },
+      "role": "Separates true gypsum-reclaimable sodic alkali lands (UP/Haryana/Punjab) from coastal/Rann saline flats."
+    }
+  ],
+  "epistemic_limits": [
+    {
+      "item": "Metered private agricultural borewell pumping",
+      "why_absent": "Unmetered/flat-rate farm electricity across most Indian states means even CGWB estimates draft indirectly from well-count censuses \u00d7 unit-draft norms.",
+      "best_open_proxy": "NASA GRACE-FO mascon TWS trends (~300 km) + IndiaWaterSim residual water balance."
+    },
+    {
+      "item": "Field-scale micronutrients (Zn, B, S, Fe, Mn) & NPK",
+      "why_absent": "SoilGrids and optical/SWIR satellites cannot detect trace bioavailable ions or recent fertilizer dosing.",
+      "best_open_proxy": "MoA&FW Soil Health Card district drop-in table (placeholder schema provided)."
+    },
+    {
+      "item": "Sub-hectare soil catenas (e.g., Bhata\u2013Matasi\u2013Dorsa\u2013Kanhar within one village)",
+      "why_absent": "A 4 km cell averages crest gravel and valley clay together; even 250 m SoilGrids smooths narrow monsoon paddy valleys.",
+      "best_open_proxy": "Copernicus GLO-30 (30 m) topographic wetness / slope index + 10\u201320 m Sentinel-2 bare-soil chips."
+    },
+    {
+      "item": "Hardpan / kankar / murrum depth & exact rooting barrier",
+      "why_absent": "Global maps predict bulk fine-earth properties better than cemented petrocalcic/laterite duricrust layers beneath 30\u2013100 cm.",
+      "best_open_proxy": "Lithology + WRB Ferralsol/Calcisol/Leptosol + future Pelletier/NBSS&LUP depth drops."
+    },
+    {
+      "item": "Direct clay mineralogy X-ray diffraction (smectite vs kaolinite vs illite)",
+      "why_absent": "No national open XRD clay-mineral raster exists for India.",
+      "best_open_proxy": "Empirical CEC/Clay Activity Ratio \u00d7 pH \u00d7 Parent Rock (GLiM) \u2014 clearly flagged as a proxy, not lab XRD."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "arms": {
+    "A_raw": {
+      "n_val": 225,
+      "median_cal_kge": 0.058,
+      "median_val_kge": -0.29,
+      "pct_val_gt_0": 34.2
+    },
+    "B_lithosoil": {
+      "n_val": 225,
+      "median_cal_kge": 0.101,
+      "median_val_kge": -0.218,
+      "pct_val_gt_0": 36.4
+    },
+    "C_calibrated": {
+      "n_val": 225,
+      "median_cal_kge": 0.484,
+      "median_val_kge": 0.054,
+      "pct_val_gt_0": 53.8
+    }
+  },
+  "b_vs_a": {
+    "n_paired": 225,
+    "n_improved": 129,
+    "pct_improved": 57.3,
+    "median_delta_val_kge": 0.0277,
+    "mean_delta_val_kge": 0.8293
+  },
+  "residual_correlations_vs_cal_val_kge": {
+    "clay_0_5": {
+      "n": 225,
+      "pearson_r": -0.042,
+      "spearman_rho": 0.101,
+      "p_val": 0.529
+    },
+    "sand_0_5": {
+      "n": 225,
+      "pearson_r": 0.001,
+      "spearman_rho": -0.179,
+      "p_val": 0.9873
+    },
+    "pawc_mm_m": {
+      "n": 225,
+      "pearson_r": 0.071,
+      "spearman_rho": 0.346,
+      "p_val": 0.2884
+    },
+    "ph_0_5": {
+      "n": 225,
+      "pearson_r": -0.098,
+      "spearman_rho": -0.235,
+      "p_val": 0.1436
+    },
+    "soc_0_5": {
+      "n": 225,
+      "pearson_r": 0.087,
+      "spearman_rho": 0.084,
+      "p_val": 0.1944
+    },
+    "bdt_m": {
+      "n": 225,
+      "pearson_r": 0.017,
+      "spearman_rho": -0.258,
+      "p_val": 0.8048
+    },
+    "grace_tws_mm_yr": {
+      "n": 225,
+      "pearson_r": 0.035,
+      "spearman_rho": 0.191,
+      "p_val": 0.6032
+    }
+  }
+}

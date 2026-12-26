@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndiaLithoSoil — Unified Soil, Geology &amp; Satellite Observatory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="kicker">MINERAL ATLAS &middot; INDIA</span>
+        <h1>IndiaLithoSoil</h1>
+        <p class="subtitle">Bedrock &times; Climate &times; Soil &times; Aquifer — one unified open-data spine linking <strong>IndiaWaterSim</strong> (511 basins) and <strong>IndiaAgriSim</strong> (641 districts).</p>
+      </div>
+      <div class="header-stats" id="heroStats">
+        <div class="stat"><span class="stat-val">18</span><span class="stat-lbl">SGFU Provinces</span></div>
+        <div class="stat"><span class="stat-val">511</span><span class="stat-lbl">Water Basins</span></div>
+        <div class="stat"><span class="stat-val">641</span><span class="stat-lbl">Agri Districts</span></div>
+        <div class="stat"><span class="stat-val" id="statCamelsR">—</span><span class="stat-lbl">CAMELS Clay r</span></div>
+      </div>
+    </div>
+    <nav class="tab-nav" role="tablist" aria-label="Observatory views">
+      <button class="tab-btn active" data-tab="atlas" role="tab" aria-selected="true">1. Pan-India Atlas</button>
+      <button class="tab-btn" data-tab="tutorials" role="tab" aria-selected="false">2. Tutorials &amp; Satellites</button>
+      <button class="tab-btn" data-tab="crosswalks" role="tab" aria-selected="false">3. Water &amp; Agri Crosswalks</button>
+      <button class="tab-btn" data-tab="registry" role="tab" aria-selected="false">4. Data Registry &amp; Limits</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- VIEW 1: ATLAS -->
+    <section id="tab-atlas" class="tab-panel active" role="tabpanel">
+      <div class="spotlight-bar" aria-label="Regional spotlights">
+        <span class="spotlight-label">Jump to blind spot:</span>
+        <button class="spot-btn" data-spot="ghats">Western Ghats Catena</button>
+        <button class="spot-btn" data-spot="twoclays">The Two Clays</button>
+        <button class="spot-btn" data-spot="northeast">Northeast Triple-Province</button>
+        <button class="spot-btn" data-spot="quad">Vidarbha&ndash;CG&ndash;TS&ndash;AP Junction</button>
+        <button class="spot-btn ghost" data-spot="reset">Full India</button>
+      </div>
+      <div id="spotNote" class="spot-note hidden"></div>
+
+      <div class="atlas-grid">
+        <div class="map-card">
+          <div class="layer-bar" id="layerBar">
+            <button class="layer-btn active" data-layer="sgfu">18 SGFU Provinces</button>
+            <button class="layer-btn" data-layer="lith">Bedrock (GLiM)</button>
+            <button class="layer-btn" data-layer="clay_min">Two Clays</button>
+            <button class="layer-btn" data-layer="clay_pct">Clay %</button>
+            <button class="layer-btn" data-layer="ph">Soil pH</button>
+            <button class="layer-btn" data-layer="pawc">PAWC (mm/m)</button>
+            <button class="layer-btn" data-layer="soc">SOC (g/kg)</button>
+            <button class="layer-btn" data-layer="bdt_m">Regolith Depth</button>
+            <button class="layer-btn" data-layer="grace">GRACE-FO Trend</button>
+            <button class="layer-btn" data-layer="aquifer">Aquifers</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="indiaCanvas" width="740" height="790" aria-label="Interactive Pan-India soil and geology map"></canvas>
+            <div class="map-hint">Hover to inspect &middot; Click to pin location</div>
+          </div>
+          <div class="legend" id="mapLegend"></div>
+        </div>
+
+        <aside class="inspector-card">
+          <div class="inspector-head">
+            <span class="kicker">VERTICAL STACK INSPECTOR</span>
+            <h2 id="inspTitle">Hover or click anywhere in India</h2>
+            <p class="insp-coords" id="inspCoords">Sample coordinates: 19.96&deg; N, 79.30&deg; E (Chandrapur)</p>
+          </div>
+          <div id="inspBody" class="insp-body"></div>
+
+          <div class="sgfu-mini">
+            <div class="kicker">18 SOIL&ndash;GEOLOGY FUNCTIONAL UNITS</div>
+            <div id="sgfuList" class="sgfu-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TUTORIALS & SATELLITES -->
+    <section id="tab-tutorials" class="tab-panel" role="tabpanel">
+      <div class="lesson-nav">
+        <button class="lesson-pill active" data-lesson="transects">Lesson 1: Rock &times; Rain &times; Slope</button>
+        <button class="lesson-pill" data-lesson="twoclays">Lesson 2: The Two Clays</button>
+        <button class="lesson-pill" data-lesson="blindspots">Lesson 3: Four Blind Spots</button>
+        <button class="lesson-pill" data-lesson="satellites">Lesson 4: Reading Satellites</button>
+      </div>
+
+      <!-- Lesson 1 -->
+      <div id="lesson-transects" class="lesson-panel active">
+        <div class="section-head">
+          <span class="kicker">LESSON 1 &middot; CROSS-SECTION TRANSECTS</span>
+          <h2>How Parent Rock, Monsoon Rain, and Slope Manufacture Soil</h2>
+          <p class="lead">Select a corridor to trace elevation, bedrock lithology, monsoon rainfall vs. soil pH, and clay % vs. CEC/clay activity side by side.</p>
+        </div>
+        <div class="transect-picker" id="transectPicker"></div>
+        <div class="card">
+          <h3 id="transectTitle"></h3>
+          <p id="transectSub" class="muted"></p>
+          <div id="transectCharts" class="transect-charts"></div>
+        </div>
+      </div>
+
+      <!-- Lesson 2 -->
+      <div id="lesson-twoclays" class="lesson-panel">
+        <div class="section-head">
+          <span class="kicker">LESSON 2 &middot; CLAY MINERALOGY</span>
+          <h2>Why "Clay %" Alone Misleads Both Hydrologists and Farmers</h2>
+          <p class="lead">Two soils can both report 45% clay yet behave like opposites. Plotting <strong>Clay %</strong> against the empirical <strong>CEC / Clay Activity Ratio</strong> separates 2:1 swelling smectite (black cotton Vertisols) from 1:1 non-swelling kaolinite + Fe/Al oxides (laterites) and illitic alluvial deltas.</p>
+        </div>
+        <div class="card">
+          <div class="scatter-controls">
+            <span class="muted">Color 641 districts by:</span>
+            <button class="layer-btn active" data-scat-color="clay_min">Clay Mineralogy</button>
+            <button class="layer-btn" data-scat-color="ph">Soil pH</button>
+            <button class="layer-btn" data-scat-color="lith">Bedrock</button>
+          </div>
+          <div id="twoClaysScatter" class="svg-box"></div>
+          <div id="twoClaysLegend" class="legend compact"></div>
+          <div id="twoClaysDetail" class="detail-strip">Hover any district dot to inspect its clay %, CEC/clay ratio, pH, bedrock, and primary agronomic constraint.</div>
+        </div>
+        <div class="two-clay-cards">
+          <article class="clay-card smectite">
+            <span class="kicker">2:1 SWELLING CLAY</span>
+            <h3>Smectite (Deccan Black Vertisols)</h3>
+            <p>High SOC-corrected CEC/clay (&gt;68 cmol(+)/kg clay), alkaline pH (7.2&ndash;8.4). Swells to seal &amp; waterlog in monsoon; shrinks into deep cracks (bypass flow in <strong>IndiaWaterSim</strong>) in summer.</p>
+          </article>
+          <article class="clay-card kaolinite">
+            <span class="kicker">1:1 NON-SWELLING CLAY</span>
+            <h3>Kaolinite &amp; Fe/Al Oxides (Lateritic)</h3>
+            <p>Low SOC-corrected CEC/clay (&lt;58 cmol(+)/kg clay), acidic pH (4.6&ndash;6.2). Drains rapidly despite high clay %; strongly fixes phosphorus and loses base cations under intense rain.</p>
+          </article>
+          <article class="clay-card illite">
+            <span class="kicker">2:1 MIXED ALLUVIAL</span>
+            <h3>Illitic / Deltaic Clays (IGP &amp; Deltas)</h3>
+            <p>Intermediate activity, neutral-to-alkaline (except humid Brahmaputra). Fertile, water-retentive, lower cracking than pure smectite; drainage congestion &amp; salinity govern risk.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Lesson 3 -->
+      <div id="lesson-blindspots" class="lesson-panel">
+        <div class="section-head">
+          <span class="kicker">LESSON 3 &middot; REGIONAL DECODING</span>
+          <h2>Beyond Textbook Blobs: The Four Confusing Regions Explained</h2>
+          <p class="lead">Live median statistics computed directly from the 0.04&deg; Pan-India master grid and 641 district cross-walk.</p>
+        </div>
+        <div id="blindSpotCards" class="blindspot-grid"></div>
+      </div>
+
+      <!-- Lesson 4 -->
+      <div id="lesson-satellites" class="lesson-panel">
+        <div class="section-head">
+          <span class="kicker">LESSON 4 &middot; SENTINEL-2 L2A CHIPS</span>
+          <h2>12 Type-Locality Satellite Windows &amp; Spectral Limits</h2>
+          <p class="lead">25 &times; 25 km dry-season Sentinel-2 L2A scenes pulled via AWS Earth Search STAC. Toggle between True-Color RGB and SWIR Geology false-color (R=B12 SWIR2, G=B08 NIR, B=B02 Blue).</p>
+        </div>
+        <div class="sat-toolbar">
+          <button class="layer-btn active" data-sat-mode="rgb">True-Color RGB</button>
+          <button class="layer-btn" data-sat-mode="geol">SWIR Geology False-Color</button>
+          <span class="muted small" id="satCaption"></span>
+        </div>
+        <div id="sentinelGallery" class="sentinel-grid"></div>
+
+        <div class="card table-card">
+          <h3>What Satellites Can vs. Cannot See</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Observable from Orbit (Open)</th><th>Sensor / Proxy</th><th>Hidden Underground / Lab Only</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bare-soil clay &amp; carbonate contrast</td><td>Sentinel-2 B11/B12 SWIR ratio</td><td>Exact XRD mineralogy (smectite vs kaolinite vs illite)</td></tr>
+              <tr><td>Iron-oxide laterites &amp; red soils</td><td>Sentinel-2 B04/B02 ratio</td><td>Hardpan / kankar / jambha duricrust depth (&gt;30 cm)</td></tr>
+              <tr><td>Regional groundwater depletion trend</td><td>NASA GRACE-FO mascons (~300 km)</td><td>Private unmetered borewell pumping volume</td></tr>
+              <tr><td>Surface salt crusts &amp; moisture</td><td>SWIR brightness / SMAP</td><td>Bioavailable micronutrients (Zn, B, S, Fe) &amp; NPK</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CROSSWALKS -->
+    <section id="tab-crosswalks" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <span class="kicker">SIMULATOR CROSSWALKS</span>
+        <h2>Ready-to-Join Tables for IndiaWaterSim &amp; IndiaAgriSim</h2>
+        <p class="lead">Every open raster aggregated cleanly onto both shared keys, cross-validated against independent CAMELS-IND v2.2 catchment records.</p>
+      </div>
+
+      <div class="card val-card">
+        <div class="val-head">
+          <div>
+            <span class="kicker">INDEPENDENT VALIDATION</span>
+            <h3>SoilGrids + GLiM vs. CAMELS-IND v2.2</h3>
+          </div>
+          <span class="badge ok" id="valBadge">Loading&hellip;</span>
+        </div>
+        <div id="valMetrics" class="val-metrics"></div>
+        <div id="valScatters" class="val-scatters"></div>
+      </div>
+
+      <div class="card">
+        <div class="cw-controls">
+          <div class="mode-switch">
+            <button class="layer-btn active" data-cw="districts">641 Districts (IndiaAgriSim)</button>
+            <button class="layer-btn" data-cw="basins">511 Sub-Basins (IndiaWaterSim)</button>
+          </div>
+          <input id="cwSearch" type="search" placeholder="Search name, state, river, SGFU&hellip;" />
+          <select id="cwSgfuFilter"><option value="">All 18 SGFUs</option></select>
+          <select id="cwConstraintFilter"><option value="">All constraints</option></select>
+          <button id="cwDownload" class="btn-outline">Export CSV</button>
+        </div>
+        <p class="muted small" id="cwCount"></p>
+        <div class="table-scroll">
+          <table class="data-table" id="cwTable">
+            <thead id="cwHead"></thead>
+            <tbody id="cwBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REGISTRY -->
+    <section id="tab-registry" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <span class="kicker">META-DATA REGISTRY &amp; ABSENCE LEDGER</span>
+        <h2>Every Open Source, Placeholder Schema, and Aggregation Limit</h2>
+        <p class="lead">Separating verified local/global layers from geofenced Indian government portals (GSI Bhukosh, NBSS&amp;LUP, CGWB, Soil Health Card) that accept drop-in updates without changing downstream schemas.</p>
+      </div>
+      <div class="reg-filters" id="regFilters">
+        <button class="layer-btn active" data-tier="all">All (22)</button>
+        <button class="layer-btn" data-tier="tier0_local">Tier 0 Local</button>
+        <button class="layer-btn" data-tier="tier1_open_ingested">Tier 1 Ingested</button>
+        <button class="layer-btn" data-tier="tier1_open_extensible">Tier 1 Extensible</button>
+        <button class="layer-btn" data-tier="tier2_geofenced_placeholder">Tier 2 Placeholders</button>
+      </div>
+      <div id="regGrid" class="reg-grid"></div>
+
+      <div class="card">
+        <span class="kicker">EPISTEMIC HONESTY</span>
+        <h3>What Cannot Be Resolved Below This Aggregation Scale</h3>
+        <div id="limitsList" class="limits-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>IndiaLithoSoil v0.1 &middot; Offline local observatory (``) &middot; Survey of India outer frame &middot; Zero fabricated values for unavailable portals.</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="tutorials.js"></script>
+</body>
+</html>

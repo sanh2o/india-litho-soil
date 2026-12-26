@@ -1,0 +1,332 @@
+{
+  "generated_utc": "2026-12-26T06:19:33Z",
+  "source": "Sentinel-2 L2A (ESA Copernicus via AWS Earth Search STAC)",
+  "composite_rgb": "True color (R=B04 Red, G=B03 Green, B=B02 Blue; 2\u201398% stretch)",
+  "composite_geol": "Geology/Vegetation false-color (R=B12 SWIR2, G=B08 NIR, B=B02 Blue)",
+  "chips": [
+    {
+      "id": "konkan_laterite_ratnagiri",
+      "title": "Konkan Laterite Plateau (Ratnagiri)",
+      "region": "Western Ghats",
+      "lat": 16.99,
+      "lon": 73.35,
+      "caption": "Red ferricrete/jambha duricrust plateaus cut by green narrow paddy valleys on Deccan basalt.",
+      "status": "live",
+      "scene_id": "S2B_43QCU_20260408_0_L2A",
+      "acquisition_date": "2026-04-08",
+      "cloud_cover_pct": 0.01,
+      "bbox": [
+        73.2325,
+        16.8776,
+        73.4675,
+        17.1024
+      ],
+      "rgb_file": "sentinel/konkan_laterite_ratnagiri_rgb.png",
+      "geol_file": "sentinel/konkan_laterite_ratnagiri_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.294,
+        "bare_soil_pct": 36.4,
+        "clay_mineral_ratio_swir": 1.168,
+        "iron_oxide_ratio_red_blue": 0.845,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "sahyadri_basalt_crest",
+      "title": "Sahyadri Basalt Crest (Mahabaleshwar)",
+      "region": "Western Ghats",
+      "lat": 17.92,
+      "lon": 73.66,
+      "caption": "Dramatic escarpment flipping from >4,000 mm windward forest to dry eastern basalt benches.",
+      "status": "live",
+      "scene_id": "S2C_43QCV_20260423_0_L2A",
+      "acquisition_date": "2026-04-23",
+      "cloud_cover_pct": 0.0,
+      "bbox": [
+        73.5419,
+        17.8076,
+        73.7781,
+        18.0324
+      ],
+      "rgb_file": "sentinel/sahyadri_basalt_crest_rgb.png",
+      "geol_file": "sentinel/sahyadri_basalt_crest_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.484,
+        "bare_soil_pct": 9.9,
+        "clay_mineral_ratio_swir": 1.233,
+        "iron_oxide_ratio_red_blue": 2.125,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "marathwada_black_vertisol",
+      "title": "Marathwada Black Vertisol (Latur)",
+      "region": "Deccan & Basalt",
+      "lat": 18.4,
+      "lon": 76.56,
+      "caption": "Rain-shadow alkaline 2:1 smectite clays weathering dark gray/blue-black in dry-season SWIR.",
+      "status": "live",
+      "scene_id": "S2C_43QFA_20260430_0_L2A",
+      "acquisition_date": "2026-04-30",
+      "cloud_cover_pct": 0.0,
+      "bbox": [
+        76.4415,
+        18.2876,
+        76.6785,
+        18.5124
+      ],
+      "rgb_file": "sentinel/marathwada_black_vertisol_rgb.png",
+      "geol_file": "sentinel/marathwada_black_vertisol_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.262,
+        "bare_soil_pct": 50.3,
+        "clay_mineral_ratio_swir": 1.246,
+        "iron_oxide_ratio_red_blue": 1.61,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "vidarbha_triple_junction",
+      "title": "Vidarbha Triple Junction (Chandrapur)",
+      "region": "Quadruple Junction",
+      "lat": 19.96,
+      "lon": 79.3,
+      "caption": "Deccan basalt, Gondwana sandstone/coal seams, and Bastar craton colliding in one district.",
+      "status": "live",
+      "scene_id": "S2A_44QLH_20260429_0_L2A",
+      "acquisition_date": "2026-04-29",
+      "cloud_cover_pct": 2.02,
+      "bbox": [
+        79.1804,
+        19.8476,
+        79.4196,
+        20.0724
+      ],
+      "rgb_file": "sentinel/vidarbha_triple_junction_rgb.png",
+      "geol_file": "sentinel/vidarbha_triple_junction_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.291,
+        "bare_soil_pct": 43.8,
+        "clay_mineral_ratio_swir": 1.238,
+        "iron_oxide_ratio_red_blue": 1.91,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "chhattisgarh_purana_ricebowl",
+      "title": "Chhattisgarh Purana Basin (Raipur)",
+      "region": "Quadruple Junction",
+      "lat": 21.25,
+      "lon": 81.63,
+      "caption": "Flat Proterozoic limestone-shale plains hosting the Bhata\u2013Matasi\u2013Dorsa\u2013Kanhar rice catena.",
+      "status": "live",
+      "scene_id": "S2B_44QNJ_20260330_0_L2A",
+      "acquisition_date": "2026-03-30",
+      "cloud_cover_pct": 0.0,
+      "bbox": [
+        81.5094,
+        21.1376,
+        81.7506,
+        21.3624
+      ],
+      "rgb_file": "sentinel/chhattisgarh_purana_ricebowl_rgb.png",
+      "geol_file": "sentinel/chhattisgarh_purana_ricebowl_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.258,
+        "bare_soil_pct": 60.1,
+        "clay_mineral_ratio_swir": 1.168,
+        "iron_oxide_ratio_red_blue": 1.654,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "bastar_craton_forest",
+      "title": "Bastar Craton Forest (Jagdalpur)",
+      "region": "Quadruple Junction",
+      "lat": 19.08,
+      "lon": 82.02,
+      "caption": "Precambrian granite-gneiss-ironstone basement with dense forest cover and red-yellow soils.",
+      "status": "live",
+      "scene_id": "S2B_44QPG_20260419_0_L2A",
+      "acquisition_date": "2026-04-19",
+      "cloud_cover_pct": 0.68,
+      "bbox": [
+        81.9011,
+        18.9676,
+        82.1389,
+        19.1924
+      ],
+      "rgb_file": "sentinel/bastar_craton_forest_rgb.png",
+      "geol_file": "sentinel/bastar_craton_forest_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.382,
+        "bare_soil_pct": 30.9,
+        "clay_mineral_ratio_swir": 1.208,
+        "iron_oxide_ratio_red_blue": 1.997,
+        "valid_pct": 79.3
+      }
+    },
+    {
+      "id": "telangana_granite_chalka",
+      "title": "Telangana Granite Chalka (Warangal)",
+      "region": "Deccan & Basalt",
+      "lat": 17.97,
+      "lon": 79.59,
+      "caption": "Dharwar granite inselbergs, bright sandy-loam red chalka uplands, and tank cascades.",
+      "status": "live",
+      "scene_id": "S2B_44QLE_20260412_0_L2A",
+      "acquisition_date": "2026-04-12",
+      "cloud_cover_pct": 0.0,
+      "bbox": [
+        79.4718,
+        17.8576,
+        79.7082,
+        18.0824
+      ],
+      "rgb_file": "sentinel/telangana_granite_chalka_rgb.png",
+      "geol_file": "sentinel/telangana_granite_chalka_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.434,
+        "bare_soil_pct": 18.7,
+        "clay_mineral_ratio_swir": 1.204,
+        "iron_oxide_ratio_red_blue": 1.611,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "godavari_delta_alluvium",
+      "title": "Godavari Delta Alluvium (Konaseema)",
+      "region": "Peninsula & Coast",
+      "lat": 16.58,
+      "lon": 82.0,
+      "caption": "Fine illitic alluvial-marine deltaic clays, distributary channels, and double-crop paddies.",
+      "status": "live",
+      "scene_id": "S2C_44QPD_20260305_0_L2A",
+      "acquisition_date": "2026-03-05",
+      "cloud_cover_pct": 0.89,
+      "bbox": [
+        81.8827,
+        16.4676,
+        82.1173,
+        16.6924
+      ],
+      "rgb_file": "sentinel/godavari_delta_alluvium_rgb.png",
+      "geol_file": "sentinel/godavari_delta_alluvium_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.514,
+        "bare_soil_pct": 14.8,
+        "clay_mineral_ratio_swir": 1.489,
+        "iron_oxide_ratio_red_blue": 0.951,
+        "valid_pct": 77.0
+      }
+    },
+    {
+      "id": "brahmaputra_acid_alluvium",
+      "title": "Brahmaputra Braidplain (Majuli)",
+      "region": "Northeast",
+      "lat": 26.95,
+      "lon": 94.17,
+      "caption": "Active sandbar-rich foreland alluvium continuously reset and leached acidic by heavy rain.",
+      "status": "live",
+      "scene_id": "S2C_46RFQ_20260211_0_L2A",
+      "acquisition_date": "2026-02-11",
+      "cloud_cover_pct": 0.13,
+      "bbox": [
+        94.0439,
+        26.8376,
+        94.2961,
+        27.0624
+      ],
+      "rgb_file": "sentinel/brahmaputra_acid_alluvium_rgb.png",
+      "geol_file": "sentinel/brahmaputra_acid_alluvium_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.27,
+        "bare_soil_pct": 34.7,
+        "clay_mineral_ratio_swir": 1.114,
+        "iron_oxide_ratio_red_blue": 1.284,
+        "valid_pct": 100.0
+      }
+    },
+    {
+      "id": "meghalaya_karst_plateau",
+      "title": "Meghalaya Karst Shield (Sohra)",
+      "region": "Northeast",
+      "lat": 25.27,
+      "lon": 91.73,
+      "caption": "Uplifted Peninsular gneiss block capped by marine limestone and steep dissected gorges.",
+      "status": "live",
+      "scene_id": "S2A_46RCP_20260209_1_L2A",
+      "acquisition_date": "2026-02-09",
+      "cloud_cover_pct": 0.47,
+      "bbox": [
+        91.6057,
+        25.1576,
+        91.8543,
+        25.3824
+      ],
+      "rgb_file": "sentinel/meghalaya_karst_plateau_rgb.png",
+      "geol_file": "sentinel/meghalaya_karst_plateau_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.73,
+        "bare_soil_pct": 2.6,
+        "clay_mineral_ratio_swir": 1.251,
+        "iron_oxide_ratio_red_blue": 2.139,
+        "valid_pct": 71.1
+      }
+    },
+    {
+      "id": "nagaland_flysch_hills",
+      "title": "Indo-Burman Flysch Hills (Kohima)",
+      "region": "Northeast",
+      "lat": 25.67,
+      "lon": 94.11,
+      "caption": "Crumpled Tertiary shale/sandstone ridges under Ultisol forest and shifting jhum mosaics.",
+      "status": "live",
+      "scene_id": "S2B_46RFP_20260117_0_L2A",
+      "acquisition_date": "2026-01-17",
+      "cloud_cover_pct": 0.06,
+      "bbox": [
+        93.9853,
+        25.5576,
+        94.2347,
+        25.7824
+      ],
+      "rgb_file": "sentinel/nagaland_flysch_hills_rgb.png",
+      "geol_file": "sentinel/nagaland_flysch_hills_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.66,
+        "bare_soil_pct": 1.7,
+        "clay_mineral_ratio_swir": 1.091,
+        "iron_oxide_ratio_red_blue": 1.318,
+        "valid_pct": 95.3
+      }
+    },
+    {
+      "id": "rann_kutch_evaporite",
+      "title": "Great Rann Evaporite Flats (Kutch)",
+      "region": "West Arid",
+      "lat": 23.85,
+      "lon": 69.8,
+      "caption": "Bright halite-gypsum crusts and hyper-saline mudflats along the Banni grassland edge.",
+      "status": "live",
+      "scene_id": "S2C_42QWM_20260208_0_L2A",
+      "acquisition_date": "2026-02-08",
+      "cloud_cover_pct": 0.6,
+      "bbox": [
+        69.6771,
+        23.7376,
+        69.9229,
+        23.9624
+      ],
+      "rgb_file": "sentinel/rann_kutch_evaporite_rgb.png",
+      "geol_file": "sentinel/rann_kutch_evaporite_geol.png",
+      "metrics": {
+        "mean_ndvi": 0.197,
+        "bare_soil_pct": 67.4,
+        "clay_mineral_ratio_swir": 1.247,
+        "iron_oxide_ratio_red_blue": 1.721,
+        "valid_pct": 100.0
+      }
+    }
+  ]
+}
