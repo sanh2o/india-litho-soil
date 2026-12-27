@@ -94,6 +94,8 @@ jobs:
     # 4. README, LICENSE, .gitignore
     (STAGE / "README.md").write_text("""# IndiaLithoSoil
 
+> **Sources:** SoilGrids, GLiM, FAO HWSD, Copernicus DEM, IMD, Sentinel-2, GRACE. **Limits:** soil values are estimates averaged over 4 to 8 km, not field tests; test the soil on site before farming or building.
+
 Unified **Soil, Geology, Subsurface & Satellite Observatory** for India — combining open global rasters, 12 live dry-season Sentinel-2 L2A type-locality chips, and cross-walks to `IndiaWaterSim` (511 sub-basins) and `IndiaAgriSim` (641 districts).
 
 ## Highlights
